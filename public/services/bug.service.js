@@ -34,7 +34,12 @@ function getById(bugId) {
     console.log(BASE_URL + bugId)
     return axios(BASE_URL + bugId)
         .then(res => res.data)
-        .catch(err => console.log('err:', err))
+        .catch(err => {
+            if (err.response && err.response.status === 401) {
+                console.log(err.response.data)
+                throw err.response.data
+            }
+        })
 }
 
 function remove(bugId) {
@@ -46,7 +51,7 @@ function remove(bugId) {
 }
 
 function save(bug) {
-    bug.createdAt=Date.now()
+    bug.createdAt = Date.now()
     let queryParams = `?title=${bug.title}&severity=${bug.severity}&description=${bug.description}&createdAt=${bug.createdAt}`
     if (bug._id) queryParams += `&_id=${bug._id}`
     return axios(BASE_URL + 'save' + queryParams)

@@ -1,12 +1,5 @@
 [
     {
-        "_id": "CLiJ5",
-        "title": "Bug 1754320876970",
-        "description": "sadasdasdasdasdasdassadasdasdasdasdasd",
-        "severity": 3,
-        "createdAt": 1754320883323
-    },
-    {
         "_id": "64jpc",
         "title": "asasasasas",
         "description": "asdasdasdasd",
@@ -18,11 +11,11 @@
         "title": "Bug 1754319993848",
         "description": "asasa",
         "severity": 3,
-        "createdAt": 1754319998460
+        "createdAt": 1754321504929
     },
     {
         "_id": "abc123",
-        "title": "Cannot save a new car",
+        "title": "Cannot save a new bug",
         "description": "problem when clicking Save",
         "severity": 3,
         "createdAt": 1542107359454
