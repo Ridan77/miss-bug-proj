@@ -27,6 +27,8 @@ function remove(bugId) {
 }
 
 function save(bugToSave) {
+    console.log(bugToSave,'8888888888888888888888888888')
+    
     if (bugToSave._id) {
         const bugIdx = bugs.findIndex(bug => bug._id === bugToSave._id)
         if (bugIdx === -1) return Promise.reject('Cannot find bug - ' + bugToSave._id)

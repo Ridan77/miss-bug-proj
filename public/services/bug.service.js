@@ -1,0 +1,65 @@
+import { utilService } from './util.service.js'
+
+const BASE_URL = '/api/bug/'
+
+// _createBugs()
+
+export const bugService = {
+    query,
+    getById,
+    save,
+    remove,
+    getDefaultFilter
+}
+
+function query(filterBy) {
+    return axios.get(BASE_URL)
+        .then(res => res.data)
+        .then(bugs => {
+
+            if (filterBy.txt) {
+                const regExp = new RegExp(filterBy.txt, 'i')
+                bugs = bugs.filter(bug => regExp.test(bug.title))
+            }
+
+            if (filterBy.minSeverity) {
+                bugs = bugs.filter(bug => bug.severity >= filterBy.minSeverity)
+            }
+
+            return bugs
+        })
+}
+
+function getById(bugId) {
+    console.log(BASE_URL + bugId)
+    return axios(BASE_URL + bugId)
+        .then(res => res.data)
+        .catch(err => console.log('err:', err))
+}
+
+function remove(bugId) {
+    return axios(BASE_URL + bugId + '/remove')
+        .then(res => res.data)
+        .catch(err => console.log('err:', err))
+
+
+}
+
+function save(bug) {
+    bug.createdAt=Date.now()
+    let queryParams = `?title=${bug.title}&severity=${bug.severity}&description=${bug.description}&createdAt=${bug.createdAt}`
+    if (bug._id) queryParams += `&_id=${bug._id}`
+    return axios(BASE_URL + 'save' + queryParams)
+        .then(res => res.data)
+        .catch(err => console.log('err:', err))
+}
+
+
+
+
+
+
+
+function getDefaultFilter() {
+    return { txt: '', minSeverity: 0 }
+}

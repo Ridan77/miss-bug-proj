@@ -6,9 +6,9 @@ import { loggerService } from './services/logger.service.js'
 const app = express()
 
 
-
-app.get('/', (req, res) => res.send('Hello there'))
-app.listen(3030, () => console.log('Server ready at port 3030'))
+//* Express Config:
+app.use(express.static('public'))
+// app.use(cookieParser())
 
 
 
@@ -29,6 +29,7 @@ app.get('/api/bug/save', (req, res) => {
         title: req.query.title,
         description: req.query.description,
         severity: +req.query.severity,
+        createdAt: +req.query.createdAt
 
     }
     bugService.save(bugToSave)
@@ -59,4 +60,6 @@ app.get('/api/bug/:bugId/remove', (req, res) => {
             loggerService.error('Cannot remove bug', err)
             res.status(500).send('Cannot remove bug')
         })
+
 })
+app.listen(3030, () => console.log('Server ready at port 3030'))
