@@ -1,6 +1,8 @@
 import express from 'express'
 import { bugService } from './services/bug.service.js'
 import { loggerService } from './services/logger.service.js'
+import cookieParser from 'cookie-parser'
+
 
 
 const app = express()
@@ -8,7 +10,7 @@ const app = express()
 
 //* Express Config:
 app.use(express.static('public'))
-// app.use(cookieParser())
+app.use(cookieParser())
 
 
 
@@ -43,8 +45,21 @@ app.get('/api/bug/save', (req, res) => {
 //* Get/Read by id
 app.get('/api/bug/:bugId', (req, res) => {
     const { bugId } = req.params
+    let visitedBugs = JSON.parse(req.cookies.visitedBugs || '[]')
+    if (!visitedBugs.includes(bugId)) visitedBugs.push(bugId)
+    if (visitedBugs.length > 3) {
+        res.cookie('visitedBugs', JSON.stringify(visitedBugs), { maxAge: 1000 * 30 })
+        return res.status(401).send('Wait for a bit') 
+
+    }
+    console.log(visitedBugs)
     bugService.getById(bugId)
-        .then(bug => res.send(bug))
+        .then(bug => {
+            res.cookie('visitedBugs', JSON.stringify(visitedBugs), { maxAge: 1000 * 30 })
+            res.send(bug)
+            console.log('User visited in the following bugs:', visitedBugs)
+
+        })
         .catch(err => {
             loggerService.error('Cannot get bug', err)
             res.status(500).send('Cannot load bug')
@@ -62,4 +77,9 @@ app.get('/api/bug/:bugId/remove', (req, res) => {
         })
 
 })
+
+
+
+
+
 app.listen(3030, () => console.log('Server ready at port 3030'))
